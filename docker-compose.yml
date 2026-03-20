@@ -3,7 +3,7 @@
 
 services:
   api:
-    container_name: LibreChat
+    container_name: LibreChatTest
     ports:
       - "${PORT}:${PORT}"
     depends_on:
@@ -24,6 +24,7 @@ services:
       - type: bind
         source: ./.env
         target: /app/.env
+      - ./librechat.yaml:/app/librechat.yaml  
       - ./images:/app/client/public/images
       - ./uploads:/app/uploads
       - ./logs:/app/logs
@@ -70,3 +71,36 @@ services:
 
 volumes:
   pgdata2:
+
+interface:
+  # Hide model selector for non-admin users
+  modelSelect: false
+  # Hide side panel
+  sidePanel: false
+  # Hide other items
+  parameters: false
+  presets: false
+  agents:
+    use: false
+    create: false
+    share: false
+  prompts:
+    use: false
+    create: false
+    share: false
+  bookmarks: false
+
+roles:
+  - name: "restricted"
+    interface:
+      modelSelect: false
+      sidePanel: false
+      parameters: false
+      presets: false
+      bookmarks: false
+      agents:
+        use: false
+        create: false
+      prompts:
+        use: false
+        create: false    
